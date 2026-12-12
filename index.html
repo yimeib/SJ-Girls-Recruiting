@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>San Jose Jr. Sharks Girls 16U AAA Player Advancement Hub</title>
+<meta name="claude:search" content="A hockey player hub with two tabs, Player Advancement and Game Day Preparation. Expandable panels hold a filterable college directory, event schedule, recruiting checklists, email templates, and game-day checklists. Teal, black and orange design with a hero banner. Also known as a recruiting resource site or team portal.">
+
+<style>
+:root{--teal:#0b5f68;--teal-d:#073f45;--teal-l:#dff1f2;--teal-xl:#eef8f8;--orange:#e8772e;--ink:#15191a;--mut:#5f6f72;--bg:#f3f7f7;--line:#d5e3e4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--teal)}
+.top{background:var(--teal);color:#fff;display:flex;justify-content:space-between;gap:12px;padding:10px 24px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.top a{color:#fff;text-decoration:none}
+header{background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 24px}
+.brand{display:flex;align-items:center;gap:16px}
+.crest{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,var(--teal) 55%,#000 56%);border:3px solid var(--teal);display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff;letter-spacing:.02em}
+.brand strong{display:block;font-size:20px;letter-spacing:.08em}
+.brand span{font-size:12px;letter-spacing:.12em;color:#c9d6d7;text-transform:uppercase}
+nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-left:20px}
+nav a:hover{color:var(--teal-l)}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 40px}
+.hero{border-radius:22px;padding:56px 42px;color:#fff;background:linear-gradient(100deg,rgba(0,0,0,.85) 0%,rgba(7,63,69,.78) 55%,rgba(11,95,104,.35) 100%),repeating-linear-gradient(115deg,#0b5f68 0 22px,#0a525a 22px 44px);box-shadow:0 10px 30px rgba(7,63,69,.25)}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.hero h1{font-size:clamp(34px,6vw,54px);letter-spacing:-.03em;margin:14px 0 12px;line-height:1.05}
+.hero h2{font-size:19px;margin-bottom:12px}
+.hero p{max-width:620px;font-size:15px;margin-bottom:22px}
+.btn{display:inline-block;background:var(--teal-l);color:var(--teal-d);font-weight:700;font-size:14px;padding:12px 20px;border-radius:10px;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:var(--teal);color:#fff}
+.btn.sm{padding:7px 13px;font-size:13px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 30px}
+.tab{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.tab strong{display:block;font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
+.tab span{font-size:13px;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 8px 20px rgba(11,95,104,.3)}
+.tab[aria-selected=true] span{color:#d8eced}
+.panel[hidden]{display:none}
+.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:800}
+.panel>h2{font-size:28px;letter-spacing:-.02em;margin:6px 0 18px}
+.lead{margin:6px 0 4px;max-width:720px}
+.hint{font-size:12px;color:var(--mut);margin:14px 0 12px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px}
+summary::-webkit-details-marker{display:none}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--teal-l);display:grid;place-items:center;font-size:19px;flex:none}
+summary .t{flex:1}
+summary .t b{display:block;font-size:16px}
+summary .t small{color:var(--mut);font-size:12.5px}
+.chev{width:30px;height:30px;border-radius:50%;background:var(--teal-xl);display:grid;place-items:center;color:var(--teal);transition:transform .2s;flex:none}
+details[open] .chev{transform:rotate(180deg)}
+.body{padding:4px 22px 22px;border-top:1px solid var(--line)}
+.body h4{margin:18px 0 8px;font-size:15px;color:var(--teal-d)}
+.body p{margin:8px 0;font-size:14.5px}
+.body ul{margin:6px 0 6px 20px;font-size:14.5px}
+.body li{margin:4px 0}
+.chk{list-style:none;margin:6px 0!important}
+.chk li{margin:6px 0}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.chk input{margin-top:5px;accent-color:var(--teal);width:16px;height:16px}
+.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+select,input[type=search],input[type=text]{font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:140px}
+input[type=search]{flex:1;min-width:200px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th{text-align:left;background:var(--teal-xl);color:var(--teal-d);padding:9px 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+.tw{overflow-x:auto}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--teal-l);color:var(--teal-d)}
+.pill.o{background:#fde6d4;color:#9a4510}
+.note{background:#fff7ef;border-left:4px solid var(--orange);padding:10px 14px;border-radius:8px;font-size:13.5px;margin:12px 0}
+.tpl{background:var(--teal-xl);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13.5px;white-space:pre-wrap;margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.card b{display:block;margin-bottom:4px}
+.card a{font-size:13.5px}
+.cnt{display:inline-flex;align-items:center;gap:6px}
+.cnt b{min-width:26px;text-align:center;font-size:16px}
+.ghost{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 9px;font:inherit;font-size:12.5px;cursor:pointer}
+.ghost:hover{background:var(--teal-xl)}
+.tier-Reach{background:#fde6d4;color:#9a4510}.tier-Target{background:var(--teal-l);color:var(--teal-d)}.tier-Safety{background:#e3f3d9;color:#2f6a14}
+.infobox{background:var(--teal-xl);border:1px solid var(--line);border-radius:12px;padding:6px 16px 10px;margin-top:12px}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.igrid label{font-size:12px;font-weight:700;color:var(--teal-d);display:flex;flex-direction:column;gap:4px}
+.igrid input,.igrid select{min-width:0;width:100%;font-weight:400}
+footer{max-width:1000px;margin:0 auto;padding:18px 16px 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:640px){.tabs{grid-template-columns:1fr}.hero{padding:34px 22px}nav a{margin:0 14px 0 0}}
+</style>
+</head>
+<body>
+<div class="top"><span>San Jose Jr. Sharks · Girls 16U AAA</span><a href="https://www.sjjrsharks.com/" target="_blank" rel="noopener">Jr. Sharks website ↗</a></div>
+<header>
+  <div class="brand"><div class="crest">SJ</div><div><strong>GIRLS HOCKEY</strong><span>Girls 16U AAA Player Advancement Hub</span></div></div>
+  <nav><a href="#hub-tabs" data-go="pa">Player Advancement</a><a href="#hub-tabs" data-go="gd">Game Day Preparation</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">San Jose Jr. Sharks · Girls 16U AAA</div>
+    <h1>Player Advancement Hub</h1>
+    <h2>Girls 16U AAA. College recruiting information and game day preparation</h2>
+    <p>Choose Player Advancement for college recruiting resources, or Game Day Preparation for the work that helps you arrive ready to compete.</p>
+    <a class="btn" href="#hub-tabs">Choose a section ↓</a>
+  </section>
+
+  <div class="tabs" id="hub-tabs" role="tablist">
+    <button class="tab" role="tab" id="t-pa" aria-selected="true" data-tab="pa"><strong>Player Advancement</strong><span>Recruiting, college resources, emails &amp; player portfolios</span></button>
+    <button class="tab" role="tab" id="t-gd" aria-selected="false" data-tab="gd"><strong>Game Day Preparation</strong><span>Schedules, scouting, travel, attire &amp; individual film</span></button>
+  </div>
+
+  <!-- PLAYER ADVANCEMENT -->
+  <section class="panel" id="player-advancement" data-panel="pa">
+    <div class="kicker">Your recruiting resources</div>
+    <h2>Player Advancement</h2>
+
+    <details>
+      <summary><span class="ic">🔍</span><span class="t"><b>College programs &amp; coach contacts</b><small>Find schools by division, state, and program</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <p class="lead">Understand your recruiting timeline, research schools with your head and assistant coaches, build a player portfolio, and communicate clearly with colleges.</p>
+        <div class="row">
+          <input type="search" id="dirQ" placeholder="Search school, state or conference">
+          <select id="dirDiv"><option value="">All divisions</option><option>D1</option><option>D3</option></select>
+          <select id="dirState"><option value="">All states</option></select>
+        </div>
+        <div class="tw"><table><thead><tr><th>School</th><th>Division</th><th>State</th><th>Conference</th></tr></thead><tbody id="dirBody"></tbody></table></div>
+        <p class="hint" id="dirCount"></p>
+        <div class="note">This list covers the Division I programs from your coach list plus a few Division III schools. It is not every program, so add others you and your coaches are researching, and confirm current coach contacts on each school's official athletics site.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic">👥</span><span class="t"><b>Coaches &amp; emails</b><small>Track each coach, their email, and how many times you have emailed them</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <p class="lead">Coaches from the NCAA Division I list are loaded below, with names and emails only. Add anyone else you are in touch with. Tap <b>Emailed +1</b> each time you send one, so you know when it is time to follow up.</p>
+        <div class="row"><input type="search" id="cSearch" placeholder="Search coach, school or email"><span class="hint" id="coachCountLbl" style="margin:0"></span></div>
+        <form class="row" id="coachForm">
+          <input type="text" id="cName" placeholder="Coach name" required>
+          <input type="text" id="cSchool" placeholder="School">
+          <input type="text" id="cEmail" placeholder="Email address">
+          <button class="btn alt sm" type="submit">Add coach</button>
+        </form>
+        <div class="tw"><table><thead><tr><th>Coach</th><th>Email</th><th>Times emailed</th><th>Last emailed</th><th></th></tr></thead><tbody id="coachBody"></tbody></table></div>
+        <p class="hint" id="coachEmpty">No coaches added yet.</p>
+        <div class="row"><button class="btn alt sm" id="coachCopy" type="button">Copy all emails</button></div>
+        <details style="margin-top:10px;box-shadow:none">
+          <summary style="padding:12px 16px"><span class="t"><b>Import past emails</b><small>Paste counts for coaches you have already emailed</small></span><span class="chev">⌄</span></summary>
+          <div class="body">
+            <p>One coach per line: <code>email | times emailed | last date | name (optional)</code>. Counts only go up, so importing twice is safe.</p>
+            <textarea id="impText" rows="6" style="width:100%;font:inherit;font-size:13px;padding:10px;border:1px solid var(--line);border-radius:10px" placeholder="coach@school.edu | 2 | Oct 16, 2026"></textarea>
+            <div class="row"><button class="btn alt sm" id="impBtn" type="button">Apply counts</button><span class="hint" id="impMsg" style="margin:0"></span></div>
+          </div>
+        </details>
+        <div class="note">Your coach list is saved only in this browser on this device. It is not shared with anyone who opens the page.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic">🎯</span><span class="t"><b>Target list: rankings &amp; safety schools</b><small>Rank your schools and balance reach, target and safety</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <p class="lead">Build one ranked list of the schools you like. Rank 1 is your top choice. Label each school as a <b>Reach</b>, <b>Target</b> or <b>Safety</b> so your list stays balanced.</p>
+        <div class="cards" id="tierSummary"></div>
+        <form class="row" id="targetForm">
+          <input type="text" id="tSchool" list="schoolList" placeholder="School name" required>
+          <datalist id="schoolList"></datalist>
+          <select id="tTier"><option>Reach</option><option selected>Target</option><option>Safety</option></select>
+          <input type="text" id="tNote" placeholder="Notes (optional)">
+          <button class="btn alt sm" type="submit">Add to list</button>
+        </form>
+        <div class="row"><label for="tFilter"><b>Show:</b></label><select id="tFilter"><option value="">All tiers</option><option>Reach</option><option>Target</option><option>Safety</option></select></div>
+        <div class="tw"><table><thead><tr><th>Rank</th><th>School</th><th>Tier</th><th>Emails sent</th><th>Notes</th><th></th></tr></thead><tbody id="targetBody"></tbody></table></div>
+        <p class="hint" id="targetEmpty">No schools on your list yet.</p>
+        <h4>How to read the tiers</h4>
+        <ul>
+          <li><b>Reach:</b> a great fit, but the coach or admissions could be a long shot for your current level.</li>
+          <li><b>Target:</b> your hockey level and academics match what the program usually looks for.</li>
+          <li><b>Safety:</b> you are comfortably above what the program typically needs, you would love to attend, and it is affordable. Ask your coaches and advisor which schools belong here.</li>
+          <li>A balanced list usually has a few of each. Check each school's current academic and roster needs yourself.</li>
+        </ul>
+        <div class="note">Your list is saved only in this browser on this device. "Emails sent" counts each email once per school, even when one email goes to several coaches there.</div>
+      </div>
+    </details>
+
+    <p class="hint">Choose a topic below. Tap its heading to open the details.</p>
+
+    <details>
+      <summary><span class="ic">📅</span><span class="t"><b>Upcoming Games</b><small>Girls 16U AAA 2026-27 game schedule</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <div class="row">
+          <select id="schDiv"><option value="">All games</option><option value="home">Home</option><option value="away">Away</option></select>
+        </div>
+        <div class="tw"><table><thead><tr><th>Date</th><th>Opponent</th><th>Rink</th><th>Time</th></tr></thead><tbody id="schBody"></tbody></table></div>
+        <div class="note">Girls 16U AAA 2026-27 schedule, copied from the team's schedule page. Games marked "@" are away. Times are local to the rink. Always confirm times and rinks with your team manager before traveling.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic">📋</span><span class="t"><b>Recruiting plan &amp; rules</b><small>2030–2027 checklists, recruiting dates, and eligibility</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <div class="row"><label for="gradYear"><b>Graduation year:</b></label>
+          <select id="gradYear"><option>2027</option><option>2028</option><option selected>2029</option><option>2030</option></select></div>
+        <div id="gradPlan"></div>
+        <h4>If you are reclassing</h4>
+        <ul>
+          <li>Reclassing means changing your graduation year, either moving up or repeating a year. Tell coaches your new class and your original class so they can place you correctly.</li>
+          <li>Recruiting timelines and NCAA eligibility are tied to your academic record and class year. Ask your advisor and the NCAA Eligibility Center how a reclass affects you before you decide.</li>
+          <li>Use the "I am reclassing" box in the Email toolkit and your emails will say so automatically.</li>
+        </ul>
+        <h4>Contact and visit basics</h4>
+        <ul>
+          <li>Rules differ by division and change over time. Always confirm current dates on the NCAA Recruiting Calendars page before relying on them.</li>
+          <li>Players can always contact coaches first by email, even when a coach is limited in how they respond.</li>
+          <li>Register for an NCAA Eligibility Center account early and keep your academic record strong.</li>
+        </ul>
+        <h4>Recruiting readiness checklist</h4>
+        <ul class="chk" data-key="ready">
+          <li><label><input type="checkbox"><span>Player portfolio and résumé finished</span></label></li>
+          <li><label><input type="checkbox"><span>Social media reviewed and cleaned up</span></label></li>
+          <li><label><input type="checkbox"><span>Highlight video uploaded to YouTube</span></label></li>
+          <li><label><input type="checkbox"><span>Target list of 15–25 schools built with coaches</span></label></li>
+          <li><label><input type="checkbox"><span>Eligibility Center account created</span></label></li>
+          <li><label><input type="checkbox"><span>Unofficial transcript and test scores ready to share</span></label></li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic">👤</span><span class="t"><b>Player portfolio &amp; résumé</b><small>Social media, video, and your hockey résumé</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <h4>Social media review</h4>
+        <p>Coaches look. Remove anything you would not want a coach, teammate's parent, or professor to see, and keep your public profile positive and hockey-focused.</p>
+        <h4>YouTube portfolio</h4>
+        <ul><li>Create a free channel with your full name.</li><li>Upload your highlight reel and one full-game clip. Set them to Unlisted or Public.</li><li>Put the link in your email signature and résumé.</li></ul>
+        <h4>Résumé outline</h4>
+        <ul><li>Name, graduation year, position, shoots/catches, height, weight</li><li>Club team, high school team, coaches' names and contact info</li><li>Academics: GPA, test scores, intended major</li><li>Honors, camps and showcases, leadership</li><li>Video link and your contact info</li></ul>
+        <h4>Highlight video checklist</h4>
+        <ul class="chk" data-key="video">
+          <li><label><input type="checkbox"><span>Best clips first, 2–4 minutes total</span></label></li>
+          <li><label><input type="checkbox"><span>Jersey number and color shown at the start</span></label></li>
+          <li><label><input type="checkbox"><span>Clips show decisions, speed, and compete level, not just goals</span></label></li>
+          <li><label><input type="checkbox"><span>Contact info on the first and last frame</span></label></li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic">✉️</span><span class="t"><b>Email toolkit</b><small>Introductions, event updates, and follow-ups</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <div class="infobox">
+          <h4 style="margin-top:12px">Your info: fills in every email below</h4>
+          <div class="igrid">
+            <label>Your name<input type="text" data-me="name" placeholder="First Last"></label>
+            <label id="yearLbl">Grad year<select data-me="year"><option value="">Choose</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></label>
+            <label id="reclassWrap" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;font-weight:700"><input type="checkbox" data-me="reclass" style="width:auto"> I am reclassing (changing my graduation year)</label>
+            <label id="fromWrap" hidden>Original grad year<select data-me="from"><option value="">Choose</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></label>
+            <label>Position<input type="text" data-me="pos" list="posList" placeholder="Forward, Defense, Goalie"><datalist id="posList"><option>Forward</option><option>Defense</option><option>Goalie</option></datalist></label>
+            <label>Jersey number<input type="text" data-me="num" placeholder="Number only, like 50"></label>
+            <label>GPA<input type="text" data-me="gpa" placeholder="3.8"></label>
+            <label>Intended major<input type="text" data-me="major" placeholder="Main major"></label>
+            <label>Alternate major<input type="text" data-me="major2" placeholder="Second choice"></label>
+            <label>Video link<input type="text" data-me="video" placeholder="YouTube link"></label>
+            <label>Phone<input type="text" data-me="phone" placeholder="Phone"></label>
+            <label>Your email<input type="text" data-me="email" placeholder="Email"></label>
+          </div>
+          <div class="row"><button class="ghost" type="button" id="meClear">Clear my info</button></div>
+          <p class="hint">Saved only in this browser on this device. Anything you leave blank stays in [brackets] in the emails.</p>
+        </div>
+        <div class="infobox">
+          <h4 style="margin-top:12px">Writing to a specific school</h4>
+          <p class="hint" style="margin-top:0">Pick a school to fill in its name, choose which major to mention for that school, and open searches about its programs.</p>
+          <div class="igrid">
+            <label>School<select id="wSchool"><option value="">Choose a school</option></select></label>
+            <label>Major to mention<select id="wMajor"><option value="p">My intended major</option><option value="a">My alternate major</option><option value="b" hidden>Another major (this school only)</option></select></label>
+          </div>
+          <p class="hint" id="wInfo"></p>
+          <div class="row" id="wLinks"></div>
+          <div id="wAlt2Wrap" hidden>
+            <label style="font-size:12px;font-weight:700;color:var(--teal-d);display:flex;flex-direction:column;gap:4px;margin:8px 0">Neither of your majors looks offered here. Another major to mention for this school only
+              <input type="text" id="wAlt2" placeholder="A second alternate major" style="font-weight:400"></label>
+          </div>
+          <div id="wResBox" hidden>
+            <div class="row"><button class="btn alt sm" type="button" id="wResearch">Research this school for my major</button><span class="hint" id="wResStatus" style="margin:0"></span></div>
+            <label style="font-size:12px;font-weight:700;color:var(--teal-d);display:flex;flex-direction:column;gap:4px">Why I am interested (goes into the emails, edit it freely)
+              <textarea id="wReason" rows="3" style="font:inherit;font-weight:400;padding:8px;border:1px solid var(--line);border-radius:10px;font-size:13.5px" placeholder="Pick a school and enter your major, then research"></textarea></label>
+            <p class="hint">Written by Claude from general knowledge, not a live web search, so it can be wrong or out of date. Check it against the school's own majors page using the search links above before you send anything.</p>
+          </div>
+        </div>
+        <div class="infobox">
+          <h4 style="margin-top:12px">This week's details</h4>
+          <p class="hint" style="margin-top:0">Update these each week. Leave a box blank and the emails use the schedule above or keep the [bracket].</p>
+          <div class="igrid">
+            <label>Tournament or event name<input type="text" data-wk="event" placeholder="Event name"></label>
+            <label>Coach last name<input type="text" data-wk="coach" placeholder="Coach's last name"></label>
+            <label>City (instead of auto)<input type="text" data-wk="city" placeholder="City, State"></label>
+            <label>Dates (instead of auto)<input type="text" data-wk="dates" placeholder="Dec 11-13"></label>
+            <label style="grid-column:1/-1">Games list (instead of auto)<textarea data-wk="games" rows="3" style="font:inherit;font-weight:400;padding:8px;border:1px solid var(--line);border-radius:10px" placeholder="Fri Dec 11, 12:30 PM: @ Culver, Rosemont Ice Arena"></textarea></label>
+            <label style="grid-column:1/-1">Personal connection (optional)<input type="text" data-wk="connect" placeholder="A mutual contact, a camp where you met, or something you admire about the program"></label>
+            <label style="grid-column:1/-1">What is new since your last email<input type="text" data-wk="update" placeholder="New video, recent tournament, GPA or test score"></label>
+            <label style="grid-column:1/-1">A moment from the weekend (thank-you email)<input type="text" data-wk="detail" placeholder="One specific thing you enjoyed"></label>
+          </div>
+          <div class="row"><button class="ghost" type="button" id="wkClear">Clear this week</button></div>
+        </div>
+        <details class="sub" open>
+          <summary style="padding:12px 16px"><span class="t"><b>Pre-event</b><small>Before you play at a tournament or showcase</small></span><span class="chev">⌄</span></summary>
+          <div class="body">
+        <div class="tpl" id="tpl2"><span class="toline"></span>
+Subject: <span class="wk" data-k="event" data-post=" Schedule: " data-d="Schedule: "></span>[Name] [Year] [Position] #[Number] San Jose Jr. Sharks 16U AAA
+
+Hello <span class="greet"></span>,
+
+My name is [Name], and I play [position] for the San Jose Jr. Sharks 16U AAA girls team. I am in the Class of [Year]. I am interested in [School] because [specific reason: academics, program, style of play].[personal connection]
+
+My team will be playing<span class="wk" data-k="event" data-pre=" at "></span> in <span class="sched-loc">[City]</span> on <span class="sched-dates">[dates]</span>. Our games:
+<span class="sched-list">[add upcoming games]</span>
+
+[video line]Academics: [GPA], interested in studying [major].
+
+I would be glad to know if you plan to attend, and I would appreciate any feedback on where I might fit your program. Thank you for your time.
+
+[Name] · [Phone] · [Email]</div>
+        <span class="row" style="display:inline-flex;margin:0"><button class="btn alt sm" data-copy="tpl2" data-part="to">Copy To</button><button class="btn alt sm" data-copy="tpl2" data-part="subject">Copy subject</button><button class="btn alt sm" data-copy="tpl2" data-part="body">Copy message</button></span>
+        
+          </div>
+        </details>
+        <details class="sub">
+          <summary style="padding:12px 16px"><span class="t"><b>First contact</b><small>The first email to a coach</small></span><span class="chev">⌄</span></summary>
+          <div class="body">
+        <div class="tpl" id="tpl1"><span class="toline"></span>
+Subject: [Name] [Year] [Position] #[Number] San Jose Jr. Sharks 16U AAA
+
+Hello <span class="greet"></span>,
+
+My name is [Name], and I play [position] for the San Jose Jr. Sharks 16U AAA girls team. I am in the Class of [Year]. I am interested in [School] because [specific reason: academics, program, style of play].[personal connection]
+
+[video line]Academics: [GPA], interested in studying [major].
+
+Upcoming games:
+<span class="sched-list">[add upcoming games]</span>
+
+I would appreciate any feedback on where I might fit your program. Thank you for your time.
+
+[Name] · [Phone] · [Email]</div>
+        <span class="row" style="display:inline-flex;margin:0"><button class="btn alt sm" data-copy="tpl1" data-part="to">Copy To</button><button class="btn alt sm" data-copy="tpl1" data-part="subject">Copy subject</button><button class="btn alt sm" data-copy="tpl1" data-part="body">Copy message</button></span>
+        
+          </div>
+        </details>
+        <details class="sub">
+          <summary style="padding:12px 16px"><span class="t"><b>Post-event follow-up</b><small>After the games</small></span><span class="chev">⌄</span></summary>
+          <div class="body">
+        <div class="tpl" id="tpl3"><span class="toline"></span>
+Subject: Thank you [Event] | [Name] #[Number]
+
+Hello <span class="greet"></span>,
+
+Thank you for watching our games at [Event]. I enjoyed [one specific detail] and remain very interested in [School]. I have attached an updated schedule and my latest video.
+
+Is there anything you would like to see from me this season?
+
+[Name]</div>
+        <span class="row" style="display:inline-flex;margin:0"><button class="btn alt sm" data-copy="tpl3" data-part="to">Copy To</button><button class="btn alt sm" data-copy="tpl3" data-part="subject">Copy subject</button><button class="btn alt sm" data-copy="tpl3" data-part="body">Copy message</button></span>
+        
+          </div>
+        </details>
+        <details class="sub">
+          <summary style="padding:12px 16px"><span class="t"><b>Emailing again</b><small>You've emailed this coach before</small></span><span class="chev">⌄</span></summary>
+          <div class="body">
+        <p>Use these when you have already written to a coach. Keep it short and give them something new, such as a schedule, an updated video or a result.</p>
+        <p><b>No reply yet</b></p>
+        <div class="tpl" id="tpl4"><span class="toline"></span>
+Subject: Following up: [Name] [Year] [Position] #[Number]<span class="wk" data-k="event" data-pre=" | "></span>
+
+Hello <span class="greet"></span>,
+
+I wrote to you on [date] and wanted to follow up in case my email got buried. I remain very interested in [School], especially [specific reason].[personal connection]
+
+What is new since I last wrote: [update: new video, recent tournament, GPA or test score].[updated video] My upcoming schedule is:
+<span class="sched-list">[add upcoming games]</span>
+
+Thank you for your time, and I hope to hear from you.
+
+[Name] · [Phone] · [Email]</div>
+        <span class="row" style="display:inline-flex;margin:0"><button class="btn alt sm" data-copy="tpl4" data-part="to">Copy To</button><button class="btn alt sm" data-copy="tpl4" data-part="subject">Copy subject</button><button class="btn alt sm" data-copy="tpl4" data-part="body">Copy message</button></span>
+        <p><b>They replied before: keeping in touch</b></p>
+        <div class="tpl" id="tpl5"><span class="toline"></span>
+Subject: Update: [Name] [Year] [Position] #[Number]<span class="wk" data-k="event" data-pre=" | "></span>
+
+Hello <span class="greet"></span>,
+
+Thank you again for your reply on [date]. I wanted to share a quick update: [recent game, new highlights, grades, or camp].
+
+I am still very interested in [School].[personal connection] We play<span class="wk" data-k="event" data-pre=" at "></span> in <span class="sched-loc">[City]</span> on <span class="sched-dates">[dates]</span> and I would be glad to see you there:
+<span class="sched-list">[add upcoming games]</span>
+
+ Is there anything else you would like from me?
+
+[Name]</div>
+        <span class="row" style="display:inline-flex;margin:0"><button class="btn alt sm" data-copy="tpl5" data-part="to">Copy To</button><button class="btn alt sm" data-copy="tpl5" data-part="subject">Copy subject</button><button class="btn alt sm" data-copy="tpl5" data-part="body">Copy message</button></span>
+        
+          </div>
+        </details>
+        <details class="sub">
+          <summary style="padding:12px 16px"><span class="t"><b>Campus visit questions</b><small>Questions to ask on a visit</small></span><span class="chev">⌄</span></summary>
+          <div class="body">
+<ul><li>What does a typical week look like for players during the season?</li><li>How do players balance academics and hockey?</li><li>What is the program's style of play and how do you see me fitting in?</li><li>What is the timeline for roster decisions?</li></ul>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic">📄</span><span class="t"><b>Recruiting downloads</b><small>Guides, directory, and related files</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <p>Download a ready-to-edit copy of your starter contact tracker, then add your own schools.</p>
+        <div class="row"><button class="btn alt sm" id="dlTracker">Download contact tracker (CSV)</button></div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic">🛡️</span><span class="t"><b>NCAA eligibility resources</b><small>Accounts, academics, and recruiting guidance</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <div class="cards">
+          <div class="card"><b>NCAA Eligibility Center</b><a href="https://web3.ncaa.org/ecwr3/" target="_blank" rel="noopener">Create or manage an account ↗</a></div>
+          <div class="card"><b>NCAA Recruiting Calendars</b><a href="https://www.ncaa.org/sports/2014/9/2/recruiting-calendars.aspx" target="_blank" rel="noopener">Contact and dead periods ↗</a></div>
+          <div class="card"><b>NCAA Division I, II, III</b><a href="https://www.ncaa.org/sports/2021/2/16/about-resources-media-center-ncaa-101-our-three-divisions.aspx" target="_blank" rel="noopener">Compare the divisions ↗</a></div>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic">🔎</span><span class="t"><b>Resource directory</b><small>Search all team and recruiting links</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <div class="row"><input type="search" id="resQ" placeholder="Search resources"></div>
+        <ul id="resList"></ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic">🖼️</span><span class="t"><b>Team photos</b><small>Game, tournament, and media-day albums</small></span><span class="chev">⌄</span></summary>
+      <div class="body"><p>Add links to your team's photo albums here, for example from your team photographer or manager.</p></div>
+    </details>
+  </section>
+
+  <!-- GAME DAY -->
+  <section class="panel" id="game-day" data-panel="gd" hidden>
+    <div class="kicker">Arrive ready to compete</div>
+    <h2>Game Day Preparation</h2>
+
+    <details open>
+      <summary><span class="ic">✅</span><span class="t"><b>Game preparation checklist &amp; schedules</b><small>Before you leave the house</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <ul class="chk" data-key="game">
+          <li><label><input type="checkbox"><span>Skates sharpened and checked</span></label></li>
+          <li><label><input type="checkbox"><span>Both jerseys packed (home and away)</span></label></li>
+          <li><label><input type="checkbox"><span>Helmet, cage/visor, mouthguard, gloves, shin pads, pants</span></label></li>
+          <li><label><input type="checkbox"><span>Two water bottles and pre-game snack</span></label></li>
+          <li><label><input type="checkbox"><span>Spare laces, tape, stick tape, and extra stick</span></label></li>
+          <li><label><input type="checkbox"><span>Reviewed lines, systems, and opponent notes</span></label></li>
+          <li><label><input type="checkbox"><span>Arrive at the rink at the time your coach set</span></label></li>
+        </ul>
+        <div class="row"><button class="btn alt sm" id="dlSched">Download schedule (CSV)</button></div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic">🏆</span><span class="t"><b>Rankings &amp; tournament links</b><small>MYHockey rankings and official event pages</small></span><span class="chev">⌄</span></summary>
+      <div class="body"><div class="cards">
+        <div class="card"><b>MYHockey Rankings</b><a href="https://myhockeyrankings.com/" target="_blank" rel="noopener">Girls rankings ↗</a></div>
+        <div class="card"><b>Pacific District / USA Hockey</b><a href="https://www.usahockey.com/" target="_blank" rel="noopener">Official site ↗</a></div>
+      </div></div>
+    </details>
+
+    <details>
+      <summary><span class="ic">🧳</span><span class="t"><b>Travel &amp; readiness checklist</b><small>Hotels, packing, and team travel</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <ul class="chk" data-key="travel">
+          <li><label><input type="checkbox"><span>Hotel confirmation and team block noted</span></label></li>
+          <li><label><input type="checkbox"><span>Photo ID and insurance card</span></label></li>
+          <li><label><input type="checkbox"><span>Bag tagged, gear dry, extra socks and base layers</span></label></li>
+          <li><label><input type="checkbox"><span>Schoolwork packed for downtime</span></label></li>
+          <li><label><input type="checkbox"><span>Hydration and meals planned</span></label></li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic">👕</span><span class="t"><b>Game-day attire &amp; introductions</b><small>How you show up matters</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <ul><li>Wear team-issued travel gear or dress as your coach directs.</li><li>Introduce yourself to college coaches with eye contact, your name, and your graduation year.</li><li>Be early, be coachable, and thank every coach who stops by.</li></ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic">🎬</span><span class="t"><b>Film review</b><small>Individual film study and team pre-scout</small></span><span class="chev">⌄</span></summary>
+      <div class="body">
+        <h4>Individual film study</h4>
+        <ul><li>Watch 10 of your own shifts. Note three things you did well and three to fix.</li><li>Look for puck decisions, gap control, support, and backchecking effort.</li><li>Bring one question to your next practice.</li></ul>
+        <h4>Team pre-scout</h4>
+        <ul><li>Opponent's breakout and forecheck</li><li>Power play and penalty kill setup</li><li>Top two lines and the goalie's tendencies</li></ul>
+        <div class="row"><button class="btn alt sm" id="dlFilm">Download film worksheet (TXT)</button></div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic">📐</span><span class="t"><b>Strategy &amp; systems reference</b><small>Box +1, forecheck, penalty kill, power play</small></span><span class="chev">⌄</span></summary>
+      <div class="body"><p>Post your team's systems diagrams and workbook here. Ask your head coach which versions are current.</p></div>
+    </details>
+  </section>
+
+  <details style="margin-top:24px">
+    <summary><span class="ic">❓</span><span class="t"><b>Resource help</b><small>Access questions and missing resources</small></span><span class="chev">⌄</span></summary>
+    <div class="body"><p>If a link is missing or something looks wrong, contact your team manager or coach.</p></div>
+  </details>
+</main>
+
+<footer><span>San Jose Jr. Sharks · Girls Player Advancement</span><span>16U AAA Hockey</span></footer>
+
+<script>
+/* ---- DATA: edit these ---- */
+var SCHOOLS=[
+["Boston College","D1","MA","Hockey East"],["Boston University","D1","MA","Hockey East"],["Northeastern","D1","MA","Hockey East"],
+["Harvard","D1","MA","ECAC"],["Cornell","D1","NY","ECAC"],["Clarkson","D1","NY","ECAC"],["Quinnipiac","D1","CT","ECAC"],
+["Ohio State","D1","OH","WCHA"],["Wisconsin","D1","WI","WCHA"],["Minnesota","D1","MN","WCHA"],["Minnesota Duluth","D1","MN","WCHA"],
+["Penn State","D1","PA","AHA"],["Mercyhurst","D1","PA","AHA"],["Lindenwood","D1","MO","AHA"],
+["Nazareth University","D3","NY","UCHC"],["Middlebury","D3","VT","NESCAC"],["Williams","D3","MA","NESCAC"],["Amherst","D3","MA","NESCAC"],
+["Plattsburgh State","D3","NY","NEHC"],["Elmira","D3","NY","NEHC"],["Gustavus Adolphus","D3","MN","MIAC"],
+["Hamilton","D3","NY","NESCAC"],["Utica","D3","NY","NEHC"],["Adrian","D3","MI","NCHA"],["Wisconsin-River Falls","D3","WI","WIAC"],
+["Delaware","D1","DE","AHA"],
+["Syracuse","D1","NY","AHA"],
+["RIT","D1","NY","AHA"],
+["Robert Morris","D1","PA","AHA"],
+["Princeton","D1","NJ","ECAC"],
+["Yale","D1","CT","ECAC"],
+["Colgate","D1","NY","ECAC"],
+["St. Lawrence","D1","NY","ECAC"],
+["Union","D1","NY","ECAC"],
+["Dartmouth","D1","NH","ECAC"],
+["Brown","D1","RI","ECAC"],
+["Rensselaer (RPI)","D1","NY","ECAC"],
+["Providence College","D1","RI","Hockey East"],
+["UConn","D1","CT","Hockey East"],
+["Merrimack","D1","MA","Hockey East"],
+["Vermont (UVM)","D1","VT","Hockey East"],
+["Maine","D1","ME","Hockey East"],
+["New Hampshire","D1","NH","Hockey East"],
+["Holy Cross","D1","MA","Hockey East"],
+["Franklin Pierce","D1","NH","NEWHA"],
+["Sacred Heart","D1","CT","NEWHA"],
+["Post University","D1","CT","NEWHA"],
+["Long Island University","D1","NY","NEWHA"],
+["Saint Anselm","D1","NH","NEWHA"],
+["Saint Michael's","D1","VT","NEWHA"],
+["Stonehill","D1","MA","NEWHA"],
+["Assumption","D1","MA","NEWHA"],
+["Bemidji State","D1","MN","WCHA"],
+["Minnesota State Mankato","D1","MN","WCHA"],
+["St. Cloud State","D1","MN","WCHA"],
+["University of St. Thomas","D1","MN","WCHA"]
+];
+var EVENTS=[
+["Sat Oct 17","@ MN Elite White","Super Rink, Rink 3 · Minneapolis, MN","7:00 AM CDT"],
+["Sat Oct 17","@ Fox Motors 16U","Fogerty Ice Arena, South Rink · Blaine, MN","6:00 PM CDT"],
+["Sun Oct 18","Windy City Storm 16U","Fogerty Ice Arena, North Rink · Blaine, MN","11:50 AM CDT"],
+["Fri Oct 30","Lady Ducks 16AAA","Oak Park Ice Rink, Main · Stockton, CA","3:30 PM PDT"],
+["Fri Nov 6","@ NH Mountain Cats","Tim Hortons Iceplex, Rink 2 · Rochester, NY","11:25 AM EST"],
+["Fri Nov 6","New Jersey Colonials","2830 Baird Rd, Rink 1 · Fairport, NY","5:25 PM EST"],
+["Sat Nov 7","@ Lovell Academy Prep","Rink TBD","10:00 AM EST"],
+["Sat Nov 7","Oshawa Lady Generals","Tim Hortons Iceplex, Rink 4 · Rochester, NY","4:20 PM EST"],
+["Sun Nov 8","@ Team Alaska","Tim Hortons Iceplex, Rink 3 · Rochester, NY","11:00 AM EST"],
+["Sat Nov 21","LA Lions 16AAA","Sharks Ice, Grey Rink · San Jose, CA","10:00 AM PST"],
+["Fri Dec 4","Waterloo Ravens","RIM Park, Optimist Rink · Waterloo, ON","11:30 AM EST"],
+["Fri Dec 4","@ Stoney Creek Sabres","Albert McCormick Community Centre, West Rink · Waterloo, ON","5:30 PM EST"],
+["Sat Dec 5","Durham West Lightening","Albert McCormick Community Centre, West Rink · Waterloo, ON","1:00 PM EST"],
+["Sat Dec 5","@ Oakville Hornets","Albert McCormick Community Centre, West Rink · Waterloo, ON","7:00 PM EST"],
+["Sun Dec 6","@ Sadbury Lady Wolves","Albert McCormick Community Centre, West Rink · Waterloo, ON","8:30 AM EST"],
+["Fri Dec 11","@ Culver","Rosemont Ice Arena, West · Rosemont, IL","12:30 PM CST"],
+["Fri Dec 11","Madison Capitols","Rosemont Ice Arena, West · Rosemont, IL","5:30 PM CST"],
+["Sat Dec 12","Belle Tire","Rosemont Ice Arena, West · Rosemont, IL","8:00 AM CST"],
+["Sat Dec 12","@ Chicago Mission","Rosemont Ice Arena, West · Rosemont, IL","1:30 PM CST"],
+["Sun Dec 13","@ Madison Capitols","Rosemont Ice Arena, West · Rosemont, IL","11:10 AM CST"]
+];
+var RESOURCES=[
+["NCAA Eligibility Center","https://web3.ncaa.org/ecwr3/"],
+["NCAA Recruiting Calendars","https://www.ncaa.org/sports/2014/9/2/recruiting-calendars.aspx"],
+["MYHockey Rankings","https://myhockeyrankings.com/"],
+["USA Hockey","https://www.usahockey.com/"],
+["San Jose Jr. Sharks","https://www.sjjrsharks.com/"]
+];
+var PLAN={
+"2027":["Finalize your school list and keep visiting campuses","Submit applications and financial aid forms on time","Stay in touch with coaches after every event","Keep grades strong through senior year"],
+"2028":["Complete your Eligibility Center account","Narrow your list and schedule official or unofficial visits","Update video and résumé each season","Retake tests if needed"],
+"2029":["Create your Eligibility Center account","Build your first target list with coaches","Make your highlight video and résumé","Send first-contact emails and attend showcases"],
+"2030":["Focus on grades and development","Learn the recruiting rules and divisions","Clean up social media","Start a simple portfolio and list of schools you like"]};
+/* ---- tabs ---- */
+function showTab(k){document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===k)});
+document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.dataset.panel!==k})}
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){showTab(t.dataset.tab)}});
+document.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(){showTab(a.dataset.go)}});
+/* ---- directory ---- */
+SCHOOLS.sort(function(a,b){return a[0].localeCompare(b[0])});
+var st=document.getElementById('dirState');
+SCHOOLS.map(function(s){return s[2]}).filter(function(v,i,a){return a.indexOf(v)===i}).sort().forEach(function(s){var o=document.createElement('option');o.textContent=s;st.appendChild(o)});
+function dir(){var q=dirQ.value.toLowerCase(),d=dirDiv.value,s=st.value;
+var r=SCHOOLS.filter(function(x){return(!d||x[1]===d)&&(!s||x[2]===s)&&(!q||x.join(' ').toLowerCase().indexOf(q)>-1)});
+dirBody.innerHTML=r.map(function(x){return'<tr><td>'+x[0]+'</td><td><span class="pill'+(x[1]==='D3'?' o':'')+'">'+x[1]+'</span></td><td>'+x[2]+'</td><td>'+x[3]+'</td></tr>'}).join('');
+dirCount.textContent=r.length+' of '+SCHOOLS.length+' programs'}
+[dirQ,dirDiv,st].forEach(function(e){e.oninput=dir});dir();
+/* ---- schedule ---- */
+function sch(){var d=schDiv.value;schBody.innerHTML=EVENTS.filter(function(e){var away=e[1].charAt(0)==='@';return!d||(d==='away')===away}).map(function(e){return'<tr><td>'+e[0]+'</td><td>'+e[1]+'</td><td>'+e[2]+'</td><td>'+e[3]+'</td></tr>'}).join('')}
+schDiv.oninput=sch;sch();
+/* ---- player info fills templates ---- */
+var PH={'[Name]':'name','[Year]':'year','[Position]':'pos','[position]':'pos','[Number]':'num','[#]':'num','[GPA]':'gpa','[major]':'major','[link]':'video','[video line]':'videoline','[updated video]':'videoupd','[Phone]':'phone','[Email]':'email','[School]':'school','[Event]':'event','[specific reason: academics, program, style of play]':'reason','[Last name]':'coach','[personal connection]':'connect','[one specific detail]':'detail','[update: new video, recent tournament, GPA or test score]':'update','[recent game, new highlights, grades, or camp]':'update'};
+var WK={};try{WK=JSON.parse(localStorage.getItem('sjjr_week')||'{}')}catch(e){}
+var PHRE=new RegExp(Object.keys(PH).sort(function(a,b){return b.length-a.length}).map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|'),'g');
+document.querySelectorAll('.tpl').forEach(function(t){t.innerHTML=t.innerHTML.split('\n').map(function(line){var subj=line.indexOf('Subject:')===0;return line.replace(PHRE,function(m){return'<span class="ph" data-k="'+PH[m]+'" data-d="'+m+'"'+(subj?' data-s="1"':'')+'>'+m+'</span>'})}).join('\n')});
+var ME={};try{ME=JSON.parse(localStorage.getItem('sjjr_me')||'{}')}catch(e){}
+var RES={};try{RES=JSON.parse(localStorage.getItem('sjjr_research')||'{}')}catch(e){}
+var SCHOOLMAJOR={};try{SCHOOLMAJOR=JSON.parse(localStorage.getItem('sjjr_schoolmajor')||'{}')}catch(e){}
+function ovr(){return(SCHOOLMAJOR[(wSchool.value||'').toLowerCase()]||'').trim()}
+function bkey(){return wSchool.value+'|'+(ME.major||'').trim().toLowerCase()+'|'+(ME.major2||'').trim().toLowerCase()}
+function rkey(){var o=ovr().toLowerCase();return bkey()+(o?'|'+o:'')}
+function saveMajors(){try{localStorage.setItem('sjjr_majorpick',JSON.stringify(MAJORPICK));localStorage.setItem('sjjr_schoolmajor',JSON.stringify(SCHOOLMAJOR))}catch(e){}}
+var MAJORPICK={};try{MAJORPICK=JSON.parse(localStorage.getItem('sjjr_majorpick')||'{}')}catch(e){}
+var TECH=['Rensselaer (RPI)','RIT'];
+SCHOOLS.forEach(function(r){var o=document.createElement('option');o.textContent=r[0];wSchool.appendChild(o)});
+function effMajor(){var sc=wSchool.value,pk=MAJORPICK[sc],ov=ovr();if(pk==='b'&&ov)return ov;var a=pk==='a';var m=a?(ME.major2||ME.major):(ME.major||ME.major2);return(m||'').trim()}
+function schoolEmails(sc){var seen={},out=[];if(!sc)return out;COACHES.forEach(function(c){if((c.school||'').toLowerCase()===sc.toLowerCase()){(c.email||'').split(/[\s,;]+/).forEach(function(e){e=e.trim();if(e.indexOf('@')>0&&!seen[e.toLowerCase()]){seen[e.toLowerCase()]=1;out.push(e)}})}});return out}
+function greeting(){var w=(WK.coach||'').trim();if(w)return'Coach '+w;var sc=wSchool.value;if(!sc)return'Coach [Last name]';
+var l=COACHES.filter(function(c){return(c.school||'').toLowerCase()===sc.toLowerCase()&&(c.email||'').indexOf('@')>0});
+if(l.length===1){var ln=l[0].name.replace(/\([^)]*\)/g,'').trim().split(/\s+/).pop();if(ln)return'Coach '+ln}
+return sc+' coaches'}
+function applyMe(){fromWrap.hidden=!ME.reclass;yearLbl.firstChild.nodeValue=ME.reclass?'New grad year':'Grad year';
+var sc=wSchool.value,mj=effMajor();
+document.querySelectorAll('.ph').forEach(function(n){var k=n.dataset.k,v=(ME[k]||WK[k]||'').trim();
+if(k==='connect'){var pc=(WK.connect||'').trim();n.textContent=pc?' '+pc+(/[.!?]$/.test(pc)?'':'.'):'';return}
+if(k==='videoline'||k==='videoupd'){var vl=(ME.video||'').trim();n.textContent=!vl?'':(k==='videoline'?'My highlight video: '+vl+'\n':' My updated video is here: '+vl+'.');return}
+if(k==='year'&&v&&!n.dataset.s&&ME.reclass&&ME.from&&ME.from!==v)v=v+', reclassing from '+ME.from;
+if(k==='school')v=sc;
+if(k==='reason')v=((RES[rkey()]||{}).reason||'').trim();
+if(k==='major')v=mj;
+n.textContent=v||n.dataset.d});
+var info='';if(sc){info=TECH.indexOf(sc)>-1?'This is a technical school. Lead with the major that fits engineering, science or computing, if one of yours does.':'Choose the major that best matches this school\u2019s strongest programs. Check its majors list below.'}
+wInfo.textContent=info;
+var ov=ovr(),none=(RES[bkey()]||{}).use==='none';wAlt2Wrap.hidden=!(sc&&(none||ov||!sampleFn));
+if(document.activeElement!==wAlt2)wAlt2.value=ov;
+wMajor.querySelector('[value=b]').hidden=!ov;
+document.querySelectorAll('.greet').forEach(function(n){n.textContent=greeting()});
+var em=schoolEmails(sc);document.querySelectorAll('.toline').forEach(function(n){n.textContent='To: '+(em.length?em.join(', '):(sc?'[no coach emails saved for this school]':'[choose a school above]'))});
+if(document.activeElement!==wReason)wReason.value=((RES[rkey()]||{}).reason||'');
+document.querySelectorAll('.wk').forEach(function(n){var v=(WK[n.dataset.k]||'').trim();n.textContent=v?(n.dataset.pre||'')+v+(n.dataset.post||''):(n.dataset.d||'')});
+var q=function(t){return'https://www.google.com/search?q='+encodeURIComponent(t)};
+wLinks.innerHTML=sc?[['Programs for '+(mj||'your major'),sc+' '+mj+' major program'],['Majors and departments',sc+' undergraduate majors'],['Hockey and academics',sc+' women\u2019s ice hockey academics '+mj]].map(function(l){return'<a class="btn alt sm" target="_blank" rel="noopener" href="'+q(l[1])+'">'+l[0]+' \u2197</a>'}).join(''):''}
+wSchool.onchange=function(){wMajor.value=MAJORPICK[wSchool.value]||'p';applyMe()};
+wMajor.onchange=function(){if(wSchool.value){MAJORPICK[wSchool.value]=wMajor.value;try{localStorage.setItem('sjjr_majorpick',JSON.stringify(MAJORPICK))}catch(e){}}applyMe()};
+document.querySelectorAll('[data-me]').forEach(function(el){var k=el.dataset.me,ck=el.type==='checkbox';
+if(ck)el.checked=!!ME[k];else el.value=ME[k]||'';
+el.oninput=el.onchange=function(){ME[k]=ck?(el.checked?'1':''):el.value;try{localStorage.setItem('sjjr_me',JSON.stringify(ME))}catch(e){}applyMe()}});
+document.querySelectorAll('[data-wk]').forEach(function(el){var k=el.dataset.wk;el.value=WK[k]||'';el.oninput=function(){WK[k]=el.value;try{localStorage.setItem('sjjr_week',JSON.stringify(WK))}catch(e){}fillSched();applyMe()}});
+wkClear.onclick=function(){WK={};try{localStorage.removeItem('sjjr_week')}catch(e){}document.querySelectorAll('[data-wk]').forEach(function(el){el.value=''});fillSched();applyMe()};
+meClear.onclick=function(){ME={};try{localStorage.removeItem('sjjr_me')}catch(e){}document.querySelectorAll('[data-me]').forEach(function(el){if(el.type==='checkbox')el.checked=false;else el.value=''});applyMe()};
+applyMe();
+/* ---- live school research via Claude ---- */
+function saveRes(){try{localStorage.setItem('sjjr_research',JSON.stringify(RES))}catch(e){}}
+wReason.oninput=function(){if(!wSchool.value)return;var k=rkey();RES[k]=RES[k]||{};RES[k].reason=wReason.value;saveRes();applyMe()};
+var sampleFn=null;
+if(typeof claude!=='undefined'&&claude.use){claude.use('sample').then(function(f){if(f){sampleFn=f;wResBox.hidden=false}}).catch(function(){})}
+async function researchSchool(auto){var sc=wSchool.value,m1=(ME.major||'').trim(),m2=(ME.major2||'').trim();
+if(!sampleFn)return;
+if(!sc||(!m1&&!m2&&!ovr())){if(!auto)wResStatus.textContent='Choose a school and enter your intended major first.';return}
+var k=rkey();if(auto&&RES[k]&&RES[k].reason)return;
+wResStatus.textContent='Researching '+sc+'\u2026';wResearch.disabled=true;
+var prompt='You are helping a high school women\u2019s ice hockey recruit write an email to a college coach.\nSchool: '+sc+'\nIntended major: '+(m1||'(none)')+'\nAlternate major: '+(m2||'(none)')+'\nSecond alternate major (specific to this school, optional): '+(ovr()||'(none)')+'\n\nUse only what you are confident is true about this school. Do not invent course names, rankings, professors, facilities, statistics or quotes. Decide whether the school offers a program in the intended major. If it does, use the intended major. If not, and it offers the alternate major, use the alternate. If neither, and it offers the second alternate major, use that. If none of them, use "none".\nReturn JSON: {"use":"intended"|"alternate"|"alternate2"|"none","major":"the major name used","reason":"a clause that completes the sentence \u2018I am interested in '+sc+' because ...\u2019, first person, under 30 words, sincere, specific to the major and the school only where you are confident, no period at the end","confidence":"high"|"medium"|"low"}. If you are unsure, set confidence to low and keep the reason general.';
+try{var r=await sampleFn.json(prompt,{modelTier:'default'});
+if(!r||typeof r.reason!=='string')throw new Error('bad');
+RES[k]={reason:r.reason.replace(/[.\s]+$/,''),use:r.use,major:r.major||'',confidence:r.confidence||''};saveRes();
+if(r.use==='alternate'||r.use==='intended'||(r.use==='alternate2'&&ovr())){MAJORPICK[sc]=r.use==='alternate'?'a':r.use==='alternate2'?'b':'p';saveMajors();wMajor.value=MAJORPICK[sc]}
+wResStatus.textContent=(r.use==='none'?(ovr()?'None of your majors look offered here. Check the school\u2019s list. ':'Neither major looks offered here. Enter another major for this school below. '):'Using your '+(r.use==='alternate'?'alternate':r.use==='alternate2'?'school-specific':'intended')+' major'+(r.major?' ('+r.major+')':'')+'. ')+(r.confidence?'Confidence: '+r.confidence+'.':'')}
+catch(e){wResStatus.textContent=(e&&e.code==='rate_limited')?'Too many requests. Try again in a minute.':'Could not research right now. You can type your own reason below.'}
+wResearch.disabled=false;applyMe()}
+wResearch.onclick=function(){researchSchool(false)};
+wAlt2.onchange=function(){var sc=wSchool.value;if(!sc)return;var v=wAlt2.value.trim(),key=sc.toLowerCase();
+if(v){SCHOOLMAJOR[key]=v;MAJORPICK[sc]='b'}else{delete SCHOOLMAJOR[key];if(MAJORPICK[sc]==='b')MAJORPICK[sc]='p'}
+saveMajors();wMajor.value=MAJORPICK[sc]||'p';applyMe();if(v)researchSchool(false)};
+wSchool.addEventListener('change',function(){var c=document.querySelector('[data-wk=connect]');if(c&&c.value){c.value='';c.dispatchEvent(new Event('input',{bubbles:true}));c.dispatchEvent(new Event('change',{bubbles:true}))}applyMe();researchSchool(true);document.querySelectorAll('.cmsg').forEach(function(m){m.textContent=''})});
+document.querySelectorAll('[data-me=major],[data-me=major2]').forEach(function(el){el.addEventListener('change',function(){researchSchool(true)})});
+/* ---- auto-fill upcoming games in email templates ---- */
+function evDate(e){var m=e[0].match(/([A-Za-z]{3}) (\d+)$/);return new Date('2026 '+m[1]+' '+m[2])}
+function fillSched(){var t=new Date();t.setHours(0,0,0,0);
+var up=EVENTS.filter(function(e){return evDate(e)>=t});
+var list='[add upcoming games]',loc='[City]',dates='[Dates]';
+if(up.length){var first=evDate(up[0]);
+var set=up.filter(function(e){return(evDate(e)-first)/864e5<=3});
+var mo=function(d){return d.toLocaleString('en-US',{month:'short'})};
+var last=evDate(set[set.length-1]);
+dates=mo(first)+' '+first.getDate()+(last>first?'\u2013'+(mo(last)!==mo(first)?mo(last)+' ':'')+last.getDate():'');
+loc=set[0][2].split(' \u00b7 ').pop();
+list=set.map(function(e){return e[0]+', '+e[3]+': '+e[1]+', '+e[2]}).join('\n')}
+if((WK.city||'').trim())loc=WK.city.trim();if((WK.dates||'').trim())dates=WK.dates.trim();if((WK.games||'').trim())list=WK.games.trim();
+document.querySelectorAll('.sched-list').forEach(function(n){n.textContent=list});
+document.querySelectorAll('.sched-loc').forEach(function(n){n.textContent=loc});
+document.querySelectorAll('.sched-dates').forEach(function(n){n.textContent=dates})}
+fillSched();
+/* ---- coaches tracker ---- */
+var COACH_SEED=[["Delaware", "Allison Coomey (HC)", "acoomey@udel.edu"], ["Delaware", "Melissa Samoskevich (AC)", "msamo@udel.edu"], ["Delaware", "Taylor Willard (AC)", "twillard@udel.edu"], ["Lindenwood", "Max Gavin (HC)", "mgavin2@lindenwood.edu"], ["Lindenwood", "Trey Flesch (AC)", "TFlesch@lindenwood.edu"], ["Lindenwood", "Arielle DeSmet (AC)", "Adesmet@lindenwood.edu"], ["Mercyhurst", "Mike Sisti (HC)", "msisti@mercyhurst.edu"], ["Mercyhurst", "Scott Spencer (AC)", "sspencer@mercyhurst.edu"], ["Mercyhurst", "Natasha Hawkins (AC)", "nhawkins@mercyhurst.edu"], ["Syracuse", "Brian Idalski (HC)", "bidalski@syr.edu"], ["Syracuse", "Brendon Knight (AC)", "bcknight@syr.edu"], ["Syracuse", "Patricia Sautter Elsmore (AC)", "pselsmor@syr.edu"], ["Penn State", "Jeff Kampersal (HC)", "psuwomenshockey@athletics.psu.edu"], ["RIT", "Celeste Brown (HC)", "coachcelestebrown@rit.edu"], ["RIT", "Jordin Pardoski (AC)", "ritwih@rit.edu"], ["RIT", "Josh Graser (AC)", "ritwih@rit.edu"], ["Robert Morris", "Logan Bittle (HC)", "bittle@rmu.edu"], ["Robert Morris", "Liam Cavanagh (AC)", "cavanagh@rmu.edu"], ["Robert Morris", "Keri Clougherty", "clougherty@rmu.edu"], ["Cornell", "Doug Derraugh (HC)", "dld43@cornell.edu"], ["Cornell", "Edith Racine (AHC)", "ez66@cornell.edu"], ["Cornell", "Tim Crowley (AC)", "tc598@cornell.edu"], ["Princeton", "Courtney Kessel (HC)", "cpkessel@princeton.edu, pwihtigers@princeton.edu"], ["Princeton", "Shelly Picard (AC)", "mp9814@princeton.edu"], ["Princeton", "Daniel Gould (AC/GC)", "dpgould@princeton.edu"], ["Clarkson", "Matt Desrosiers (HC)", "mdesrosi@clarkson.edu"], ["Clarkson", "Cassidy Warner (Vinkle) (AC)", "vinklec@clarkson.edu"], ["Clarkson", "Kris Hogg (AC)", "khogg@clarkson.edu"], ["Harvard", "Laura Bellamy (HC)", "laurabellamy@g.harvard.edu"], ["Harvard", "Meredith Roth (Associate HC)", "meredithroth@g.harvard.edu"], ["Harvard", "Venla Hovi (AC)", "vhovi@fas.harvard.edu"], ["Yale", "Mark Bolding (HC)", "mark.bolding@yale.edu"], ["Yale", "Grant Kimball (AC)", "grant.kimball@yale.edu"], ["Yale", "Erica Kromm (AC)", "erica.kromm@yale.edu"], ["Colgate", "Stefan Decosse (HC)", "sdecosse@colgate.edu"], ["Colgate", "Breanne Wilson-Bennett (AC)", "bwilsonbennett@colgate.edu"], ["Colgate", "Trevor Coykendall", "tcoykendall@colgate.edu"], ["Colgate", "Heather Farrell (AC)", "hfarrell@colgate.edu"], ["Quinnipiac", "Cassandra Turner (HC)", "cassandra.turner@qu.edu"], ["Quinnipiac", "Amanda Alessi (AC)", "amanda.alessi@qu.edu"], ["Quinnipiac", "Brent Hill (AC)", "Brent.Hill@qu.edu"], ["St. Lawrence", "Chris Wells (HC)", "cwells@stlawu.edu"], ["St. Lawrence", "Ted Wisner (AHC)", "twisner@stlawu.edu"], ["St. Lawrence", "Mare MacDougall Bari (AC)", "mmacdougall@stlawu.edu"], ["St. Lawrence", "Brittney Gout (AC)", "bgout@stlawu.edu"], ["Union", "Tony Maci (HC)", "macia@union.edu"], ["Union", "Shawn Skelly (AC)", "skellys@union.edu"], ["Dartmouth", "Maura Crowell (HC)", "Maura.C.Crowell@dartmouth.edu"], ["Dartmouth", "Tara Connolly (AC)", "Tara.E.Connolly@dartmouth.edu"], ["Dartmouth", "Lauren Willimas (AC)", "Lauren.E.Williams@dartmouth.edu"], ["Brown", "Melanie Ruzzi (HC)", "melanie_ruzzi@brown.edu"], ["Brown", "Beth Hanrahan (AC)", "elizabeth_hanrahan@brown.edu"], ["Brown", "Zach Perkins (AC)", "zach_perkins@brown.edu"], ["Rensselaer (RPI)", "Bryan Vines (HC)", "vinesb@rpi.edu"], ["Rensselaer (RPI)", "Chris Ardito (AC)", "arditc@rpi.edu"], ["Rensselaer (RPI)", "Ryan Gayso (AC)", "gaysor@rpi.edu"], ["Rensselaer (RPI)", "Olivia Cook (AC)", "cooko@rpi.edu"], ["Northeastern", "Dave Flint (HC)", "womenshockey@northeastern.edu"], ["Northeastern", "Nick Carpenito (AHC)", "n.carpenito@northeastern.edu"], ["Northeastern", "Lindsay Berman (AC)", "l.berman@northeastern.edu"], ["Boston University", "Tara Watchorn (HC)", "watchorn@bu.edu"], ["Boston University", "Megan Myers (AC)", "myers15@bu.edu"], ["Boston University", "Kaitlyn Scales (Ops)", "kscales@bu.edu"], ["Providence College", "Nicole Norton (IHC)", "nrenault@providence.edu"], ["Providence College", "Katie Burt (IAC)", "kburt@providence.edu"], ["Providence College", "Dani Slominski (AC)", "dslomins@providence.edu"], ["Boston College", "Katie Crowley (HC)", "kingkt@bc.edu"], ["Boston College", "Taylor Wasylk (AC)", "Wasylk@bc.edu"], ["Boston College", "Taylor Wenczkowski (AC)", "wenczkow@bc.edu"], ["UConn", "Chris Mackenzie (HC)", "chris.mackenzie@uconn.edu"], ["UConn", "Casey Handrahan (AC)", "casey.handrahan@uconn.edu"], ["Merrimack", "Courtney Kennedy (HC)", "kennedyco@merrimack.edu"], ["Vermont (UVM)", "Jim Plumer (HC)", "James.Plumer@uvm.edu"], ["Vermont (UVM)", "Erik Strand (AC)", "erik.strand@uvm.edu"], ["Vermont (UVM)", "Victoria Blake (AC)", "Victoria.Blake@uvm.edu"], ["Maine", "Alex Gettens (HC)", "alex.gettens@maine.edu"], ["Maine", "Kirsti Hussey (AC)", "kirstin.hussey@maine.edu"], ["Maine", "Taylor Leech (AC)", "taylor.leech@maine.edu"], ["New Hampshire", "Hilary Witt (AC)", "hilary.witt@unh.edu"], ["New Hampshire", "Stephanie Jones (AHC)", "stephanie.jones@unh.edu"], ["New Hampshire", "Sam Faber (AC)", "samantha.faber@unh.edu"], ["Holy Cross", "Katie Lachapelle (HC)", "klachape@holycross.edu"], ["Holy Cross", "Janine Weber (AC)", "jaweber1@holycross.edu"], ["Franklin Pierce", "David Stockdale (HC)", "stockdaled@franklinpierce.edu"], ["Franklin Pierce", "Courtney Stone", "stoneco24@live.franklinpierce.edu"], ["Franklin Pierce", "Noah Kinsinger", "kinsingern25@live.franklinpierce.edu"], ["Sacred Heart", "Tom O'Malley (HC)", "omalleyt@sacredheart.edu"], ["Sacred Heart", "Allison Roethke (AC)", "roethkea@sacredheart.edu"], ["Sacred Heart", "Caroline Peterson (AC)", "petersonc5@sacredheart.edu"], ["Post University", "Brandon Brown (HC)", "brbrown@post.edu"], ["Post University", "Jack Rosenhammer (AC)", "jack.rosenhammer@post.edu"], ["Long Island University", "Kelly Nash (HC)", "kelly.nash@liu.edu"], ["Long Island University", "Nora Maclaine (AC)", "nora.maclaine@liu.edu"], ["Long Island University", "Sonjia Shelly (AC)", "sonjia.shelly@liu.edu"], ["Saint Anselm", "Jessica Salisbury (HC)", "jsalisbury@anselm.edu"], ["Saint Anselm", "Lea Gaspar (AC)", "lgaspar@anselm.edu"], ["Saint Anselm", "Joe Deleault (AC)", "jdeleaul@anselm.edu"], ["Saint Michael's", "Meghan Sweezey (HC)", "msweezey@smcvt.edu"], ["Saint Michael's", "Olivia McLean (AC)", "omclean2@smcvt.edu"], ["Stonehill", "Lee-J Mirasolo (HC)", "lmirasolo@stonehill.edu"], ["Stonehill", "Erin Connolly (AC)", "econnolly1@stonehill.edu"], ["Assumption", "Joe Grossman (HC)", "je.grossman@assumption.edu"], ["Assumption", "Kylian Kelly (AC)", "km.kelly@assumption.edu"], ["Bemidji State", "Amber Fryklund (HC)", "Amber.Fryklund@bemidjistate.edu"], ["Bemidji State", "Sarah Bobrowski (AC)", "sarah.bobrowski@bemidjistate.edu"], ["Minnesota State Mankato", "Shari Dickerman (HC)", "shari.vogt@mnsu.edu"], ["Minnesota State Mankato", "Jeff Giesen (AHC)", "jeffrey.giesen@mnsu.edu"], ["Minnesota State Mankato", "Mackenzie (Mack) Bruch", "mackenzie.bruch@mnsu.edu"], ["Minnesota", "Greg May (HC)", "mayx0117@umn.edu"], ["Minnesota", "Marty Sertich (AC)", "sert0009@umn.edu"], ["Minnesota", "Winnie Brodt Brown (AC)", "brod0090@umn.edu"], ["Minnesota Duluth", "Laura Schuler (HC)", "lschuler@d.umn.edu"], ["Minnesota Duluth", "Ashleigh Brykaliuk (AC)", "abryk@d.umn.edu"], ["Minnesota Duluth", "Justin Grant (AC)", "grantjl@d.umn.edu"], ["Minnesota Duluth", "Olvia Soares (AC)", "soare045@d.umn.edu"], ["Ohio State", "Natalie Muzerall (HC)", "muzerall.1@osu.edu"], ["Ohio State", "Kelsey Cline (AC)", "cline.666@osu.edu"], ["St. Cloud State", "Mira Jalosuo (HC)", "mira.jalosuo@stcloudstate.edu"], ["St. Cloud State", "Jinelle Siergiej (AHC)", "jsiergiej@stcloudstate.edu"], ["St. Cloud State", "Emily Ach (AC)", "emily.ach@stcloudstate.edu"], ["St. Cloud State", "Noora Räty (AC)", "noora.raty@stcloudstate.edu"], ["University of St. Thomas", "Bethany Brausen (HC)", "bbrausen@stthomas.edu"], ["University of St. Thomas", "Alli Borgstron (AC)", "alli.borgstrom@stthomas.edu"], ["University of St. Thomas", "Alli Altmann (AC)", "alli.altmann@stthomas.edu"], ["Wisconsin", "Dan Koch (AHC)", "dk2@athletics.wisc.edu"], ["Wisconsin", "Jackie Crum (AC)", "jrf@athletics.wisc.edu"]];
+var COACHES=[],REMOVED=[];
+var SCHOOLSENT={};try{SCHOOLSENT=JSON.parse(localStorage.getItem('sjjr_schoolsent')||'{}')}catch(e){}
+function saveSchoolSent(){try{localStorage.setItem('sjjr_schoolsent',JSON.stringify(SCHOOLSENT))}catch(e){}}
+try{COACHES=JSON.parse(localStorage.getItem('sjjr_coaches')||'[]')}catch(e){}
+try{REMOVED=JSON.parse(localStorage.getItem('sjjr_coaches_removed')||'[]')}catch(e){}
+function ckey(c){return(c.name+'|'+c.email).toLowerCase()}
+(function(){var have={};COACHES.forEach(function(c){have[ckey(c)]=1});
+COACH_SEED.forEach(function(r){var c={school:r[0],name:r[1],email:r[2],count:0,last:''};
+if(!have[ckey(c)]&&REMOVED.indexOf(ckey(c))<0)COACHES.push(c)})})();
+function saveCoaches(){try{localStorage.setItem('sjjr_coaches',JSON.stringify(COACHES));localStorage.setItem('sjjr_coaches_removed',JSON.stringify(REMOVED))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function coachRow(c,i){return'<tr><td><b>'+esc(c.name)+'</b><br><span style="color:var(--mut);font-size:12.5px">'+esc(c.school)+'</span></td>'+
+'<td>'+(c.email?esc(c.email)+'<br><button class="ghost" data-act="copy" data-i="'+i+'">Copy</button>':'<span style="color:var(--mut)">No email</span>')+'</td>'+
+'<td><span class="cnt"><button class="ghost" data-act="minus" data-i="'+i+'" aria-label="Subtract one">\u2212</button><b>'+c.count+'</b><button class="btn alt sm" data-act="plus" data-i="'+i+'">Emailed +1</button></span></td>'+
+'<td>'+(c.last?esc(c.last):'\u2014')+'</td>'+
+'<td><button class="ghost" data-act="del" data-i="'+i+'">Remove</button></td></tr>'}
+function coachHead(t){return'<tr><td colspan="5" style="background:var(--teal-l);color:var(--teal-d);font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase">'+t+'</td></tr>'}
+function renderCoaches(){var q=(cSearch.value||'').toLowerCase();
+var idx=COACHES.map(function(c,i){return i}).filter(function(i){var c=COACHES[i];return!q||(c.name+' '+c.school+' '+c.email).toLowerCase().indexOf(q)>-1});
+var done=idx.filter(function(i){return COACHES[i].count>0}).sort(function(a,b){var A=COACHES[a],B=COACHES[b],da=Date.parse(A.last)||0,db=Date.parse(B.last)||0;return db-da||B.count-A.count||A.school.localeCompare(B.school)});
+var todo=idx.filter(function(i){return!(COACHES[i].count>0)});
+coachBody.innerHTML=(done.length?coachHead('Already emailed ('+done.length+')')+done.map(function(i){return coachRow(COACHES[i],i)}).join(''):'')+(todo.length?(done.length?coachHead('Not emailed yet ('+todo.length+')'):'')+todo.map(function(i){return coachRow(COACHES[i],i)}).join(''):'');
+coachEmpty.style.display=COACHES.length?'none':'block';coachCountLbl.textContent=COACHES.length+' coaches';if(typeof READY!=='undefined'&&READY)applyMe();if(typeof renderTargets==='function'&&Array.isArray(TARGETS))renderTargets()}
+cSearch.oninput=renderCoaches;
+coachForm.onsubmit=function(ev){ev.preventDefault();
+COACHES.push({name:cName.value.trim(),school:cSchool.value.trim(),email:cEmail.value.trim(),count:0,last:''});
+coachForm.reset();saveCoaches();renderCoaches()};
+coachBody.onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var i=+b.dataset.i,c=COACHES[i],a=b.dataset.act;
+if(a==='plus'){c.count++;c.last=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+else if(a==='minus'){c.count=Math.max(0,c.count-1)}
+else if(a==='del'){REMOVED.push(ckey(c));COACHES.splice(i,1)}
+else if(a==='copy'){try{navigator.clipboard.writeText(c.email)}catch(e){}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500);return}
+saveCoaches();renderCoaches()};
+coachCopy.onclick=function(){var t=COACHES.map(function(c){return c.email}).filter(Boolean).join(', ');try{navigator.clipboard.writeText(t)}catch(e){}coachCopy.textContent='Copied';setTimeout(function(){coachCopy.textContent='Copy all emails'},1500)};
+impBtn.onclick=function(){var n=0,miss=[];
+impText.value.split('\n').forEach(function(line){if(!line.trim())return;var p=line.split('|'),em=p[0].trim().toLowerCase(),k=parseInt(p[1],10)||1,d=(p[2]||'').trim(),h=(p[3]||'').trim().toLowerCase();
+var m=COACHES.filter(function(c){return c.email.toLowerCase().split(/[\s,]+/).indexOf(em)>-1&&(!h||c.name.toLowerCase().indexOf(h)>-1)});
+if(!m.length){miss.push(em);return}
+m.forEach(function(c){if(k>c.count)c.count=k;if(d)c.last=d;n++})});
+saveCoaches();renderCoaches();impMsg.textContent='Updated '+n+' coaches.'+(miss.length?' Not found: '+miss.join(', '):'')};
+renderCoaches();
+/* ---- target list ---- */
+var TARGETS=[];try{TARGETS=JSON.parse(localStorage.getItem('sjjr_targets')||'[]')}catch(e){}
+function saveTargets(){try{localStorage.setItem('sjjr_targets',JSON.stringify(TARGETS))}catch(e){}}
+(function(){var seen={};COACH_SEED.forEach(function(r){if(!seen[r[0]]){seen[r[0]]=1;var o=document.createElement('option');o.value=r[0];schoolList.appendChild(o)}})})();
+function renderTargets(){var f=tFilter.value;
+var sums=['Reach','Target','Safety'].map(function(t){return'<div class="card"><b>'+t+'</b>'+TARGETS.filter(function(x){return x.tier===t}).length+' schools</div>'}).join('');
+tierSummary.innerHTML=sums;
+targetBody.innerHTML=TARGETS.map(function(t,i){if(f&&t.tier!==f)return'';
+var sent=Math.max(SCHOOLSENT[(t.school||'').toLowerCase()]||0,COACHES.filter(function(c){return(c.school||'').toLowerCase()===(t.school||'').toLowerCase()}).reduce(function(a,c){return Math.max(a,c.count||0)},0));
+return'<tr><td><b>#'+(i+1)+'</b><br><button class="ghost" data-a="up" data-i="'+i+'" aria-label="Move up">\u25B2</button> <button class="ghost" data-a="dn" data-i="'+i+'" aria-label="Move down">\u25BC</button></td>'+
+'<td><b>'+esc(t.school)+'</b></td><td><span class="pill tier-'+t.tier+'">'+t.tier+'</span><br><select data-a="tier" data-i="'+i+'">'+['Reach','Target','Safety'].map(function(x){return'<option'+(x===t.tier?' selected':'')+'>'+x+'</option>'}).join('')+'</select></td>'+
+'<td>'+sent+'</td><td>'+esc(t.note||'')+'</td><td><button class="ghost" data-a="del" data-i="'+i+'">Remove</button></td></tr>'}).join('');
+targetEmpty.style.display=TARGETS.length?'none':'block'}
+targetForm.onsubmit=function(ev){ev.preventDefault();TARGETS.push({school:tSchool.value.trim(),tier:tTier.value,note:tNote.value.trim()});targetForm.reset();tTier.value='Target';saveTargets();renderTargets()};
+tFilter.oninput=renderTargets;
+targetBody.onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var i=+b.dataset.i,a=b.dataset.a;
+if(a==='del')TARGETS.splice(i,1);
+else if(a==='up'&&i>0){var t=TARGETS[i];TARGETS[i]=TARGETS[i-1];TARGETS[i-1]=t}
+else if(a==='dn'&&i<TARGETS.length-1){var u=TARGETS[i];TARGETS[i]=TARGETS[i+1];TARGETS[i+1]=u}
+saveTargets();renderTargets()};
+targetBody.onchange=function(ev){var e=ev.target;if(e.dataset.a==='tier'){TARGETS[+e.dataset.i].tier=e.value;saveTargets();renderTargets()}};
+renderTargets();
+/* ---- grad plan ---- */
+function plan(){gradPlan.innerHTML='<h4>Class of '+gradYear.value+' checklist</h4><ul class="chk" data-key="plan'+gradYear.value+'">'+PLAN[gradYear.value].map(function(t){return'<li><label><input type="checkbox"><span>'+t+'</span></label></li>'}).join('')+'</ul>';persist()}
+gradYear.oninput=plan;
+/* ---- checklists persist ---- */
+function persist(){document.querySelectorAll('.chk').forEach(function(ul){var k='sjjr_'+ul.dataset.key,saved={};try{saved=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}
+ul.querySelectorAll('input').forEach(function(cb,i){cb.checked=!!saved[i];cb.onchange=function(){var o={};ul.querySelectorAll('input').forEach(function(c,j){o[j]=c.checked});try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}})})}
+plan();
+/* ---- resources ---- */
+function res(){var q=resQ.value.toLowerCase();resList.innerHTML=RESOURCES.filter(function(r){return r[0].toLowerCase().indexOf(q)>-1}).map(function(r){return'<li><a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+' ↗</a></li>'}).join('')}
+resQ.oninput=res;res();
+/* ---- copy + downloads ---- */
+var COPIED={};
+document.querySelectorAll('.tpl').forEach(function(t){var row=t.nextElementSibling;if(row){var m=document.createElement('div');m.className='hint cmsg';m.style.margin='6px 0 0';row.insertAdjacentElement('afterend',m)}});
+document.querySelectorAll('[data-copy]').forEach(function(b){var label=b.textContent;b.onclick=function(){
+var lines=document.getElementById(b.dataset.copy).textContent.split('\n');
+var si=lines.findIndex(function(l){return l.indexOf('Subject:')===0}),ti=lines.findIndex(function(l){return l.indexOf('To:')===0});
+var to=ti>-1?lines[ti].replace(/^To:\s*/,''):'',subj=si>-1?lines[si].replace(/^Subject:\s*/,''):'',body=lines.slice(si+1).join('\n').replace(/^\n+/,'');
+var t=b.dataset.part==='to'?to:b.dataset.part==='subject'?subj:body;
+if(b.dataset.part==='to'&&t.indexOf('@')<0){b.textContent='Pick a school first';setTimeout(function(){b.textContent=label},1800);return}
+try{navigator.clipboard&&navigator.clipboard.writeText(t)}catch(e){}
+b.textContent='Copied';setTimeout(function(){b.textContent=label},1500);
+var id=b.dataset.copy,sc=wSchool.value,msg=b.parentNode.nextElementSibling;if(msg&&!msg.classList.contains('cmsg'))msg=null;
+if(!COPIED[id]||COPIED[id].school!==sc)COPIED[id]={school:sc};
+COPIED[id][b.dataset.part]=1;
+var n=['to','subject','body'].filter(function(x){return COPIED[id][x]}).length;
+if(n===3&&sc){var set={};schoolEmails(sc).forEach(function(e){set[e.toLowerCase()]=1});var today=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),hit=0;
+COACHES.forEach(function(c){if((c.school||'').toLowerCase()===sc.toLowerCase()&&(c.email||'').split(/[\s,;]+/).some(function(e){return set[e.toLowerCase()]})){c.count++;c.last=today;hit++}});
+if(hit){var sk=sc.toLowerCase();SCHOOLSENT[sk]=(SCHOOLSENT[sk]||0)+1;saveSchoolSent()}
+saveCoaches();renderCoaches();COPIED[id]={school:sc};
+if(msg)msg.textContent='All 3 copied. Added +1 to '+hit+' coach'+(hit===1?'':'es')+' in the Coaches panel.'}
+else if(msg)msg.textContent=n+' of 3 copied. Copy To, subject and message to count this email.'}});
+function dl(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click()}
+dlTracker.onclick=function(){dl('contact-tracker.csv','School,Division,State,Coach,Email,Date contacted,Response,Next step\n'+SCHOOLS.map(function(s){return s[0]+','+s[1]+','+s[2]+',,,,,'}).join('\n'),'text/csv')};
+dlSched.onclick=function(){dl('schedule.csv','Date,Opponent,Rink,Time\n'+EVENTS.map(function(e){return e.map(function(x){return '"'+x+'"'}).join(',')}).join('\n'),'text/csv')};
+dlFilm.onclick=function(){dl('film-worksheet.txt','FILM WORKSHEET\nGame / date:\nShift # | What I did well | What to fix | Question for coach\n1.\n2.\n3.\n4.\n5.\n','text/plain')};
+var READY=true;applyMe();
+</script>
+</body>
+</html>
